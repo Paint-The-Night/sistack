@@ -60,7 +60,7 @@ function displayTrace(){
     ${parts.map((p,i)=>`<div class="stage"><span><i class="s${i}"></i>${stages[i][0]}</span><strong>${ms(p)}</strong><span>${percent(p/total)}</span>${diff(i)}</div>`).join('')}
     <div class="note"><small>Largest share · ${percent(largest/total)}</small><h3>${stages[idx][0]}</h3><p>${stages[idx][1]}</p>
     <p>Halving this stage alone would bring the task to <strong>${ms(total-largest/2)}</strong> if everything else stayed constant.</p>
-    <a href="#${stages[idx][2]}-steps">See the diagnostic steps ↗</a></div></article>
+    <a href="#${stages[idx][2]}-steps">See the diagnostic steps →</a></div></article>
     <div class="calls"><h2>Inside the two calls</h2>
     <div class="pair">${r.calls.map((c,i)=>`<div class="verify"><small>0${i+1} / ${i?'Return count':'Select item'}</small>
     <h3>${c.prompt_n} input tokens</h3><p>${ms(c.prompt_ms)} · ${rate(c.prompt_n,c.prompt_ms)}</p>
@@ -82,7 +82,7 @@ function setupLab(){
     e.target.value=''
   }
   const specs=[['RAM limit (GiB)',8],['Weights (MiB)',469],['Layers',24],['KV heads',2],['Head width',64],['Total tokens',2048],['Reserve (GiB)',2]]
-  $('.fields').innerHTML=specs.map(([name,n],i)=>`<label>${name}<input type="number" min="${i===6?0:0.01}" max="10000000" step="${i>=2&&i<=5?1:'any'}" value="${n}"></label>`).join('')
+  $('.fields').innerHTML=specs.map(([name,n],i)=>`<label>${name}<input type="number" min="${i===6?0:i>=2?1:0.01}" max="10000000" step="${i>=2&&i<=5?1:'any'}" value="${n}"></label>`).join('')
   const inputs=[...document.querySelectorAll('.fields input')]
   function budget(){
     if(inputs.some((x,i)=>!x.value||!x.validity.valid||(i>=2&&i<=5&&!Number.isInteger(+x.value)))){

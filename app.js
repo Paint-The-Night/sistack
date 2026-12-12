@@ -38,7 +38,7 @@ function render(){
   $('#instructions').innerHTML=`<div class="rail">
     <small>Build guide</small>
     ${layers.map((l,i)=>`<a class="${i===current?'chosen':''}" href="${route(i,true)}"><span>${pad(i+1)}</span>${l.name}</a>`).join('')}
-    <a href="#lab">Bottleneck lab ↗</a>
+    <a href="#lab">Bottleneck lab →</a>
     <a href="#${slug(layer.name)}">↑ Stack map</a>
   </div><div class="manual"><small>Layer ${pad(current+1)} · ${layer.name}</small>
   <h2>${layer.title}</h2>
@@ -46,8 +46,8 @@ function render(){
     <h3>${i+1}. ${name}</h3><p>${body}</p>${cmd?block():''}
     ${current===6 && i===1 ? '<details><summary>View the full Python source</summary>'+block()+'</details><a download href="agent.py">Download agent.py ↓</a>':''}</section>`).join('')}
   <div class="verify"><small>Checkpoint</small><p>${layer.check}</p>
-  <small>Isolate the bottleneck</small><p>${layer.test}</p><a href="#lab">Open bottleneck lab ↗</a></div>
-  <a href="${layer.ref[1]}" target="_blank" rel="noopener">${layer.ref[0]} ↗</a>
+  <small>Isolate the bottleneck</small><p>${layer.test}</p><a href="#lab">Open bottleneck lab →</a></div>
+  <a href="${layer.ref[1]}" target="_blank" rel="noopener">${layer.ref[0]} →</a>
   <footer><a href="${current?route(current-1,true):'#hardware'}">← ${current?'Previous':'Map'}</a>
   <a class="primary" href="${current===6?'#lab':route(current+1,true)}">${current===6?'Bottleneck lab':layers[current+1].name} →</a></footer></div>`
   document.querySelectorAll('.instruction').forEach((s,i)=>{
@@ -55,6 +55,7 @@ function render(){
   })
   if(current===6) $('details code').textContent=source||'Use the download link below to view the source.'
   if(steps) $('#instructions').scrollIntoView()
+  else if(innerWidth<=620&&window.scrollY>140) document.querySelector(".map").scrollIntoView()
   else window.scrollTo(0,0)
 }
 fetch('agent.py').then(r=>r.ok?r.text():'').then(s=>{
