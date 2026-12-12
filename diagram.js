@@ -30,10 +30,10 @@ function transistor(on){
  shape('M197 108L307 61 394 77 284 124Z',on?'#ffac76':'#e0e0d5')+
  shape('M197 108L284 124V154L197 138Z',on?orange:'#bebfb7')+
  shape('M284 124L394 77V107L284 154Z',on?'#da4920':'#a6a9a0')+
- line('M213 120V79H128M424 135V83H491M295 91V43',ink,1.6)+dot(213,120)+dot(424,135)+dot(295,91)+
+ line('M174 133V79H128M424 135V83H491M295 91V43',ink,1.6)+dot(174,133)+dot(424,135)+dot(295,91)+
  txt(118,78,'Source',19,ink,600,'end')+txt(501,82,'Drain',19,ink,600,'start')+txt(295,24,'Gate',20,color,600)+
- line('M236 162L195 204H148',color,1.6)+dot(236,162,color,3)+txt(138,204,on?'Channel':'Off',19,color,600,'end')+
- (on?line('M341 186L166 155',paper,3,'stroke-dasharray="5 10" class="flow"'):'')
+ line('M236 161L195 204H148',color,1.6)+dot(236,161,color,3)+txt(138,204,on?'Channel':'Off',19,color,600,'end')+
+ (on?line('M341 181L166 150',paper,3,'stroke-dasharray="5 10" class="flow"'):'')
 }
 function logic(i,{a,b}){
  if(i===3)return line('M100 118H245M354 118H510')+shape('M245 60V176L345 118Z',paper)+dot(355,118,ink,11)+dot(355,118,paper,8)+tile(92,118,76,66,a,a)+tile(524,118,76,66,1-a,!a)+label(92,55,'Input')+label(524,55,'Output')

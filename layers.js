@@ -181,3 +181,42 @@ const layers=[
 'If s = g, halt. Otherwise choose, act and observe again.',
 'On this unobstructed three-position track, each successful step reduces the distance by one. The machine finishes in at most two moves. A blocked machine could loop forever without a separate limit. More complex behavior requires more capability than this simple loop demonstrates.']
 ]
+
+// Each transition names the question the next operation resolves.
+const questions=[
+ 'How can an imperfect switch represent a reliable bit?',
+ 'How can a circuit restore a signal after it travels down a wire?',
+ 'What changes when two inputs control the output?',
+ 'Can a gate remember a signal after it disappears?',
+ 'How do we pick one cell out of many?',
+ 'How do the selected bits reach the output?',
+ 'How can a pattern of bits stand for a quantity?',
+ 'How can the same wires represent values below zero?',
+ 'What about values between whole numbers?',
+ 'How do we combine two quantities in hardware?',
+ 'Can an adder also help form a product?',
+ 'How can one circuit perform a sequence of operations?',
+ 'What happens if we keep adding products?',
+ 'Can one input produce several scores at once?',
+ 'Which numbers determine what a model detects?',
+ 'Where do the changing inputs come from?',
+ 'How does the model give a symbol useful coordinates?',
+ 'How can the same symbol have two different roles?',
+ 'How does the current input ask for information?',
+ 'What does the query match against?',
+ 'What information will a matching input supply?',
+ 'How do we compare a query with each key?',
+ 'Which sources should be eligible to contribute?',
+ 'How do scores turn into shares?',
+ 'What do those shares actually carry?',
+ 'How do we keep the original sensor reading?',
+ 'How far apart are the two coordinates?',
+ 'How do we isolate a response for each direction?',
+ 'How does a feature become a correction?',
+ 'How does the correction change the model state?',
+ 'What evidence favors each possible move?',
+ 'How does one action win?',
+ 'How can a number move a marker?',
+ 'Did the marker actually move?',
+ 'When should the loop end?'
+]

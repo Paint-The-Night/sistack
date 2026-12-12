@@ -82,3 +82,5 @@ figure{margin:21px 0 24px}#controls{padding:11px;gap:10px}.switch{font-size:13px
 .actions button[data-action^=bit]{background:#f6f5ef;border:1px solid var(--line);color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){.flow{animation:current .85s linear infinite}@keyframes current{to{stroke-dashoffset:-30}}}
 @media(max-width:510px){.actions{flex-wrap:wrap}.actions button{padding:9px}.switch button{min-height:38px}#drawing svg text{font-weight:600}}
+.bridge{display:inline-block;color:var(--hot);font-size:16px;line-height:1.5;margin-top:5px}
+.bridge:hover{text-decoration:underline}

@@ -40,7 +40,7 @@ function caption(i,m){
   const {a,b,voltage,addr,phase,word,g,s,blocked}=state
   const move=['Left','Stay','Right'][m.move+1]
   const examples={
-    1:a?'Channel open · Current flows':'Channel closed · Leakage only',
+    1:a?'On · Current flows':'Off · Leakage only',
     2:voltage===5?'Undefined logic level':voltage<5?'Logic 0':'Logic 1',
     3:'Output = '+(1-a),4:'Y = '+(1-a*b),5:'Holding Q = '+a,
     6:'Enabled row '+addr,7:'Word = '+['1001','0110','0001','1110'][addr],
@@ -108,7 +108,7 @@ function render(){
   $('h1').textContent=title
   $('#lead').textContent=lead
   $('#number').textContent='Layer '+num(current)+' / '+layers.length
-  $('#detail').innerHTML=`<h2>${question}</h2><p>${answer}</p><div class="formula">${formula}</div><p>${consequence}</p>`
+  $('#detail').innerHTML=`<h2>${question}</h2><p>${answer}</p><div class="formula">${formula}</div><p>${consequence}</p>${questions[current-1]?`<a class="bridge" href="#${layers[current][0]}">${questions[current-1]} →</a>`:""}`
   const prev=layers[current-2],next=layers[current]
   if(prev)$('#back').href='#'+prev[0]
   else $('#back').removeAttribute('href')
