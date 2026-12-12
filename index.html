@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>SI Stack — From silicon to action</title>
 <link rel="stylesheet" href="style.css">
-<header><div class="top"><a href="#transistor" class="logo"><svg width="32" height="32" viewBox="0 0 34 34" fill="#e74d28"><path d="M0 10L17 1 34 10 17 19ZM0 17l4-2 13 7 13-7 4 2-17 9ZM0 24l4-2 13 7 13-7 4 2-17 9Z"/></svg>SI Stack</a>
+<header><div class="top"><a href="#machine" class="logo"><svg width="32" height="32" viewBox="0 0 34 34" fill="#e74d28"><path d="M0 10L17 1 34 10 17 19ZM0 17l4-2 13 7 13-7 4 2-17 9ZM0 24l4-2 13 7 13-7 4 2-17 9Z"/></svg>SI Stack</a>
 <span class="tagline">From silicon to action</span><div class="spacer"></div>
 <button id="about">About the stack</button>
 <a class="git" aria-label="GitHub source" href="https://github.com/Paint-The-Night/sistack"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.1-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.58 11.58 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.7 4.7 0 0 1 1.24 3.22c0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.22v3.26c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg></a>
@@ -14,21 +14,21 @@
 <article>
 <h1 tabindex="-1"></h1>
 <p id="lead"></p>
-<figure><div id="drawing"></div><div id="controls"></div></figure>
+<figure><div id="drawing"></div><div id="controls"></div><div id="live" hidden><div id="readings"></div><p id="narration" role="status"></p></div></figure>
 <section id="detail"></section>
 </article>
 <footer></footer>
 </main></div>
 <dialog><button id="dismiss" aria-label="Close">×</button>
 <small>SI Stack</small><h2>From silicon to action</h2>
-<p>How does a voltage become a decision? These 36 layers follow one possible machine, from a transistor to a controller that moves a marker toward a target.</p>
+<p>How does a voltage become a decision? These 36 layers follow one possible machine, from a transistor to a controller that moves a camera along a rail.</p>
 <p>Each layer isolates one idea. The first layers explain what the hardware can do. The later layers show how a small model uses those abilities. Some operations run side by side, and the last layer can send us back to the input.</p>
 <h3>What’s essential?</h3>
 <p>This machine needs a physical way to represent information, change it, and preserve it long enough to act. Silicon, binary numbers and attention are specific design choices. The machine could use hardwired circuits or machine instructions. A programming language, operating system and software libraries are optional.</p>
 <h3>What kind of intelligence?</h3>
-<p>The example is a single-head transformer controller with hand-chosen weights. It illustrates the mechanics of inference. Larger language models often use many heads, normalization, repeated blocks and a much larger set of outputs. No extra circuit is known to turn a model into a superintelligence.</p>
+<p>The interactive camera slider is a simulation. The example is a single-head transformer controller with hand-chosen weights. It illustrates the mechanics of inference. Larger language models often use many heads, normalization, repeated blocks and a much larger set of outputs. No extra circuit is known to turn a model into a superintelligence.</p>
 <p>Use the arrow keys to move between layers. Press / to find a layer by name.</p>
 <h3>Further reading</h3>
 <a href="https://www.nand2tetris.org/">Nand to Tetris →</a><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need →</a>
 </dialog>
-<script src="layers.js"></script><script src="diagram.js"></script><script src="app.js"></script></html>
+<script src="layers.js"></script><script src="diagram.js"></script><script src="machine.js"></script><script src="app.js"></script></html>

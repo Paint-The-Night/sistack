@@ -41,17 +41,6 @@ function logic(i,{a,b}){
  if(i===4)return line('M130 64H210V100H255M130 172H210V136H255M363 118H501')+gate(255,118,!(a&&b))+tile(110,64,72,56,'A '+a,a)+tile(110,172,72,56,'B '+b,b)+tile(508,118,94,68,1-a*b,!(a*b))+label(508,54,'Output')
  return line('M103 38H260M103 197H260M370 56H516M370 179H516M410 56V90L211 146V161H260M410 179V145L211 89V74H260')+dot(410,56)+dot(410,179)+gate(260,56,a)+gate(260,179,!a)+txt(89,38,'Set',20,ink,600,'end')+txt(89,196,'Reset',20,ink,600,'end')+tile(518,56,100,54,'Q = '+a,a)+tile(518,179,100,54,'Q̅ = '+(1-a),!a)
 }
-function track(i,{g,s,blocked},m){
- const X=n=>106+n*204
- let out=line('M106 123H514','#a4a99f',6)+map(3,n=>dot(X(n),123,ink,11)+dot(X(n),123,paper,8)+txt(X(n),173,n,21))
- out+=line(`M${X(g)} 96V44`,hot,3)+shape(`M${X(g)} 44l41 14-41 14Z`,orange,hot)+txt(X(g),23,'Target',18,hot,600)
- if(i>=34 && m.move && !(i===35&&blocked)){
-   const x=X(s),d=m.move
-   out+=line(`M${x+34*d} 123h${136*d}m${-10*d} -9l${10*d} 9 ${-10*d} 9`,hot,4)
- }
- if(i===35&&blocked&&m.move)out+=rect(X(s)+102*m.move-8,85,16,76,ink,ink,2)
- return out+dot(X(s),123,ink,23)+dot(X(s),123,orange,18)+dot(X(s),123,paper,6)+txt(X(s),208,'Position',18,ink,600)
-}
 function graphic(i,state,m){
  const {a,b,word,addr,g,s,phase,weight,voltage,row,carry}=state
  const {q,alpha,beta,mix,L,R,c,y,scores,move}=m
@@ -81,7 +70,7 @@ function graphic(i,state,m){
  case 14:return flow(['Weights','[1, −1]'],['Input',vec(g,s)],['Dot product',g-s],'·')
  case 15:return flow(['Input',vec(g,s)],['Two rows','a−b, b−a'],['Result',vec(g-s,s-g)])
  case 16:return flow(['Weight',weight],['Prediction','2 × '+weight],['Squared error',(2*weight-6)**2])
- case 17:case 34:case 35:case 36:return track(i,state,m)
+
  case 18:return map(3,n=>label(111+198*n,42,'Symbol '+n)+tile(111+198*n,119,150,62,vec(n,0),g===n||s===n)+txt(111+198*n,184,g===n&&s===n?'Both':g===n?'Target':s===n?'Position':'',18,hot))
  case 19:return flow(['Embedding',vec(g,0)],['Slot flag','[0, 1]'],['Target vector',vec(g,1)],'+')
  case 20:return flow(['Sensor',vec(s,0)],['Read x + bias',s+' + 1'],['Query',q])
