@@ -1,33 +1,34 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>SI Stack — Build a local AI agent</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>SI Stack — From silicon to action</title>
 <link rel="stylesheet" href="style.css">
-<header><nav><div class=brand><svg width="34" height="34" viewBox="0 0 34 34" fill="#e74d28"><path d="M0 10L17 1 34 10 17 19ZM0 17l4-2 13 7 13-7 4 2-17 9ZM0 24l4-2 13 7 13-7 4 2-17 9Z"/></svg>SI Stack</div><a href="#hardware" id="guideLink">Build guide</a><a href="#lab" id="labLink">Bottleneck lab</a><button id="terms">Glossary</button><a href="https://github.com/Paint-The-Night/sistack" class="git">GitHub →</a></nav></header>
+<header><div class="top"><a href="#transistor" class="logo"><svg width="32" height="32" viewBox="0 0 34 34" fill="#e74d28"><path d="M0 10L17 1 34 10 17 19ZM0 17l4-2 13 7 13-7 4 2-17 9ZM0 24l4-2 13 7 13-7 4 2-17 9Z"/></svg>SI Stack</a>
+<span class="tagline">From silicon to action</span><div class="spacer"></div>
+<button id="about">About the stack</button>
+<a class="git" aria-label="GitHub source" href="https://github.com/Paint-The-Night/sistack"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.1-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.58 11.58 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.7 4.7 0 0 1 1.24 3.22c0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.22v3.26c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg></a>
+</div></header>
+<div class="shell">
+<aside id="index"><div class="indexHead"><div class="row"><strong>Layers</strong><span class="total">36</span><button id="close" aria-label="Close layers">×</button></div>
+<label><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input type="search" id="filter" placeholder="Find a layer" aria-label="Find a layer"><kbd>/</kbd></label></div>
+<nav id="layers" aria-label="Stack layers"></nav></aside>
 <main>
-<div id="guide">
-<h1>Build a local AI agent<b>.</b></h1>
-<p class="intro">Build with llama.cpp, Qwen and Python. Run offline and measure each step from CPU to tool call.</p>
-<div class="layout">
-<div class="map"><svg id="stack" viewBox="0 0 640 550" aria-label="Choose a layer"></svg></div>
-<article><div class="bar"><small id="count"></small><div class="steps"></div></div>
-<section aria-live="polite" id="overview"></section>
-<footer><button id="prev" aria-label="Previous layer">←</button><button id="next" aria-label="Next layer">→</button><a class="primary" href="#instructions" id="start"></a></footer>
-</article></div>
-<div id="instructions"></div>
-</div>
-<div id="lab" hidden>
-<h1>Bottleneck lab<b>.</b></h1>
-<p class="intro">Break a full task into timed stages. Change one variable and compare the result.</p>
-<div class="toolbar"><button id="sample">Reference run</button><button id="delayed">Slow tool</button><button class="primary" id="browse">Import trace ↑</button><input type=file accept=".json,application/json" id="file" hidden><a href="#harness-steps">Record your own →</a></div>
-<p id="error" role="alert"></p>
-<div id="report" aria-live="polite"></div>
-<section class="memory">
-<small>Hardware &amp; model</small><h2>Will it fit in RAM?</h2>
-<p>Estimate a CPU runtime with a standard transformer and a 16-bit key/value cache. Defaults match the guide’s Qwen model. Use the model file size and architecture from your own server log to try another model.</p>
-<div class="fields"></div><div id="budget" aria-live="polite"></div>
-<p>Cache bytes = 2 × layers × KV heads × head width × total cached tokens × 2 bytes. Use the total across all slots. File size approximates resident weights. Scratch memory and operating system use vary, so validate with free and vmstat under load.</p>
-<button id="reset">Restore Qwen defaults ↺</button>
-</section>
-</div>
-<footer class="end"><span>SI Stack · Local inference field guide</span><a href="https://github.com/Paint-The-Night/sistack">Source &amp; downloads →</a></footer>
-</main>
-<dialog><button id="close" aria-label="Close">×</button><div id="info"></div></dialog>
-<script src="guide.js"></script><script src="diagram.js"></script><script src="lab.js"></script><script src="app.js"></script></html>
+<div class="row above"><button id="browse">☰ &nbsp; Layers</button><span id="number"></span><span class="spacer"></span><a id="back" aria-label="Previous layer">←</a><a id="forward" aria-label="Next layer">→</a></div>
+<article>
+<h1 tabindex="-1"></h1>
+<p id="lead"></p>
+<figure><div id="drawing"></div><div id="controls"></div></figure>
+<section id="detail"></section>
+</article>
+<footer></footer>
+</main></div>
+<dialog><button id="dismiss" aria-label="Close">×</button>
+<small>SI Stack</small><h2>From silicon to action</h2>
+<p>How does a voltage become a decision? These 36 layers follow one possible machine, from a transistor to a controller that moves a marker toward a target.</p>
+<p>Each layer isolates one idea. The first layers explain what the hardware can do. The later layers show how a small model uses those abilities. Some operations run side by side, and the last layer can send us back to the input.</p>
+<h3>What’s essential?</h3>
+<p>This machine needs a physical way to represent information, change it, and preserve it long enough to act. Silicon, binary numbers and attention are specific design choices. The machine could use hardwired circuits or machine instructions. A programming language, operating system and software libraries are optional.</p>
+<h3>What kind of intelligence?</h3>
+<p>The example is a single-head transformer controller with hand-chosen weights. It illustrates the mechanics of inference. Larger language models often use many heads, normalization, repeated blocks and a much larger set of outputs. No extra circuit is known to turn a model into a superintelligence.</p>
+<p>Use the arrow keys to move between layers. Press / to find a layer by name.</p>
+<h3>Further reading</h3>
+<a href="https://www.nand2tetris.org/">Nand to Tetris →</a><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need →</a>
+</dialog>
+<script src="layers.js"></script><script src="diagram.js"></script><script src="app.js"></script></html>
