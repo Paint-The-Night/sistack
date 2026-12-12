@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "runs": [
+    {
+      "calls": [
+        {
+          "prompt_n": 41,
+          "prompt_ms": 410.269,
+          "predicted_n": 8,
+          "predicted_ms": 304.796
+        },
+        {
+          "prompt_n": 78,
+          "prompt_ms": 1024.028,
+          "predicted_n": 8,
+          "predicted_ms": 802.326
+        }
+      ],
+      "tool_ms": 0.25765200005844235,
+      "wall_ms": 2555.052939000074
+    },
+    {
+      "calls": [
+        {
+          "prompt_n": 41,
+          "prompt_ms": 385.586,
+          "predicted_n": 8,
+          "predicted_ms": 336.361
+        },
+        {
+          "prompt_n": 78,
+          "prompt_ms": 644.164,
+          "predicted_n": 8,
+          "predicted_ms": 273.841
+        }
+      ],
+      "tool_ms": 0.20538699952885509,
+      "wall_ms": 1648.9469519997947
+    },
+    {
+      "calls": [
+        {
+          "prompt_n": 41,
+          "prompt_ms": 414.254,
+          "predicted_n": 8,
+          "predicted_ms": 600.409
+        },
+        {
+          "prompt_n": 78,
+          "prompt_ms": 673.827,
+          "predicted_n": 8,
+          "predicted_ms": 652.026
+        }
+      ],
+      "tool_ms": 0.2522880001924932,
+      "wall_ms": 2360.0073339999653
+    },
+    {
+      "calls": [
+        {
+          "prompt_n": 41,
+          "prompt_ms": 646.513,
+          "predicted_n": 8,
+          "predicted_ms": 348.314
+        },
+        {
+          "prompt_n": 78,
+          "prompt_ms": 1497.649,
+          "predicted_n": 8,
+          "predicted_ms": 747.275
+        }
+      ],
+      "tool_ms": 0.786096999887377,
+      "wall_ms": 3259.2838170002215
+    },
+    {
+      "calls": [
+        {
+          "prompt_n": 41,
+          "prompt_ms": 1211.917,
+          "predicted_n": 8,
+          "predicted_ms": 676.843
+        },
+        {
+          "prompt_n": 78,
+          "prompt_ms": 1014.231,
+          "predicted_n": 8,
+          "predicted_ms": 341.332
+        }
+      ],
+      "tool_ms": 3.9177599996328354,
+      "wall_ms": 3261.8518590005115
+    }
+  ]
+}
